@@ -8,6 +8,7 @@ public sealed class MainForm : Form
 {
     private readonly LocalStorageService _storage = new();
     private readonly MailService _mailService = new();
+    private readonly LocalizationService _localization = new();
     private AppSettings _settings;
     private readonly BindingList<RecipientRow> _recipients = new();
     private readonly List<string> _attachments = new();
@@ -32,6 +33,7 @@ public sealed class MainForm : Form
     public MainForm()
     {
         _settings = _storage.LoadSettings();
+        _localization.Load(_settings.Language);
         AutoScaleMode = AutoScaleMode.Dpi;
         Text = "GreetingMail Studio — Kurumsal Tebrik & İlişki İletişimi";
         Size = new Size(1340, 800);
@@ -154,7 +156,16 @@ public sealed class MainForm : Form
         var statusStrip = new StatusStrip { BackColor = ModernTheme.Surface, Dock = DockStyle.Bottom };
         var linkTerms = new ToolStripStatusLabel("Kullanım Koşulları") { IsLink = true };
         linkTerms.Click += (_, _) => { using var f = new TermsForm(true); f.ShowDialog(this); };
-        statusStrip.Items.AddRange(new ToolStripItem[] { _statusLabel, new ToolStripStatusLabel { Spring = true }, linkTerms });
+
+        var langButton = new ToolStripDropDownButton("🌐 English");
+        foreach (var (code, name, rtl) in LocalizationService.SupportedLanguages)
+        {
+            var item = new ToolStripMenuItem(name) { Tag = code };
+            item.Click += (_, _) => ChangeLanguage(code);
+            langButton.DropDownItems.Add(item);
+        }
+
+        statusStrip.Items.AddRange(new ToolStripItem[] { _statusLabel, new ToolStripStatusLabel { Spring = true }, langButton, linkTerms });
         Controls.Add(statusStrip);
 
         var logCard = new Panel { Dock = DockStyle.Bottom, Height = 112, Padding = new Padding(8, 2, 8, 8), BackColor = ModernTheme.SlateBg };
@@ -443,6 +454,15 @@ public sealed class MainForm : Form
     private void SetSendingButtons(bool sending) { _btnSend.Enabled = !sending; _btnPause.Enabled = sending; _btnStop.Enabled = sending; _btnPause.Text = "Duraklat"; }
     private void UpdateSummary() => _lblSummary.Text = $"Toplam: {_recipients.Count} | Bekleyen: {_recipients.Count(r => r.Durum == RecipientStatus.Bekliyor)} | Başarılı: {_recipients.Count(r => r.Durum == RecipientStatus.Gonderildi)} | Hata: {_recipients.Count(r => r.Durum == RecipientStatus.Basarisiz)}";
     private void Log(string msg) => _txtLog.AppendText($"[{DateTime.Now:HH:mm:ss}] {msg}{Environment.NewLine}");
+
+    private void ChangeLanguage(string langCode)
+    {
+        _localization.Load(langCode);
+        _settings.Language = langCode;
+        _storage.SaveSettings(_settings);
+        MessageBox.Show($"Dil değiştirildi: {LocalizationService.SupportedLanguages.First(x => x.Code == langCode).Name}\n\nUygulamayı yeniden başlatmanız gerekebilir.",
+                       "Dil Seçimi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
 }
 
 

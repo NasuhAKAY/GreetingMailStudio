@@ -62,6 +62,7 @@ public sealed class AppSettings
 {
     public bool TermsAccepted { get; set; }
     public int? SelectedAccountId { get; set; }
+    public string Language { get; set; } = "en";
     public string Subject { get; set; } = "{Hitap} {AdSoyad}, Yeni Yılınız Kutlu Olsun";
     public string SalutationPrefix { get; set; } = "Sayın";
     public bool HtmlMode { get; set; } = true;
