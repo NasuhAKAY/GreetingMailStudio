@@ -94,8 +94,10 @@ public sealed class MainForm : Form
             Dock = DockStyle.Fill,
             BackColor = ModernTheme.SlateBg,
             Padding = new Padding(8),
-            FixedPanel = FixedPanel.None
+            FixedPanel = FixedPanel.None,
+            Panel1MinSize = 200
         };
+        split.Panel2MinSize = 320;
         split.SplitterMoved += (_, _) =>
         {
             if (_splitterAppliedOnce && split.Focused)
@@ -104,10 +106,6 @@ public sealed class MainForm : Form
         split.Resize += (_, _) => ApplyProportionalSplitter(force: false);
         _split = split;
         Controls.Add(split);
-
-        split.Panel1MinSize = 320;
-        split.Panel2MinSize = 420;
-        ApplyProportionalSplitter(force: true);
 
         var actionBar = new Panel { Dock = DockStyle.Top, Height = 52, Padding = new Padding(12, 9, 12, 7), BackColor = ModernTheme.Surface };
         var actionFlow = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, FlowDirection = FlowDirection.LeftToRight };
@@ -443,3 +441,5 @@ public sealed class MainForm : Form
     private void UpdateSummary() => _lblSummary.Text = $"Toplam: {_recipients.Count} | Bekleyen: {_recipients.Count(r => r.Durum == RecipientStatus.Bekliyor)} | Başarılı: {_recipients.Count(r => r.Durum == RecipientStatus.Gonderildi)} | Hata: {_recipients.Count(r => r.Durum == RecipientStatus.Basarisiz)}";
     private void Log(string msg) => _txtLog.AppendText($"[{DateTime.Now:HH:mm:ss}] {msg}{Environment.NewLine}");
 }
+
+
