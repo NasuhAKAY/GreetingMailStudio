@@ -24,6 +24,7 @@ public sealed class MainForm : Form
     private readonly Button _btnSend = new(), _btnPause = new(), _btnStop = new();
 
     private SplitContainer? _split;
+    private ToolStripDropDownButton? _langButton;
     private CancellationTokenSource? _cts;
     private volatile bool _isPaused;
     private bool _isSending;
@@ -158,6 +159,7 @@ public sealed class MainForm : Form
         linkTerms.Click += (_, _) => { using var f = new TermsForm(true); f.ShowDialog(this); };
 
         var langButton = new ToolStripDropDownButton("🌐 English");
+        _langButton = langButton;
         foreach (var (code, name, rtl) in LocalizationService.SupportedLanguages)
         {
             var item = new ToolStripMenuItem(name) { Tag = code };
@@ -460,7 +462,12 @@ public sealed class MainForm : Form
         _localization.Load(langCode);
         _settings.Language = langCode;
         _storage.SaveSettings(_settings);
-        MessageBox.Show($"Dil değiştirildi: {LocalizationService.SupportedLanguages.First(x => x.Code == langCode).Name}\n\nUygulamayı yeniden başlatmanız gerekebilir.",
+
+        var (code, langName, rtl) = LocalizationService.SupportedLanguages.First(x => x.Code == langCode);
+        if (_langButton != null)
+            _langButton.Text = $"🌐 {langName}";
+
+        MessageBox.Show($"Dil değiştirildi: {langName}\n\nUygulamayı yeniden başlatmanız gerekebilir.",
                        "Dil Seçimi", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }
