@@ -51,6 +51,11 @@ public sealed class MainForm : Form
         base.OnShown(e);
         BeginInvoke(new Action(() =>
         {
+            if (_split != null)
+            {
+                _split.Panel1MinSize = 200;
+                _split.Panel2MinSize = 320;
+            }
             ApplyProportionalSplitter(force: true);
             _splitterAppliedOnce = true;
         }));
@@ -94,10 +99,8 @@ public sealed class MainForm : Form
             Dock = DockStyle.Fill,
             BackColor = ModernTheme.SlateBg,
             Padding = new Padding(8),
-            FixedPanel = FixedPanel.None,
-            Panel1MinSize = 200
+            FixedPanel = FixedPanel.None
         };
-        split.Panel2MinSize = 320;
         split.SplitterMoved += (_, _) =>
         {
             if (_splitterAppliedOnce && split.Focused)
@@ -441,5 +444,6 @@ public sealed class MainForm : Form
     private void UpdateSummary() => _lblSummary.Text = $"Toplam: {_recipients.Count} | Bekleyen: {_recipients.Count(r => r.Durum == RecipientStatus.Bekliyor)} | Başarılı: {_recipients.Count(r => r.Durum == RecipientStatus.Gonderildi)} | Hata: {_recipients.Count(r => r.Durum == RecipientStatus.Basarisiz)}";
     private void Log(string msg) => _txtLog.AppendText($"[{DateTime.Now:HH:mm:ss}] {msg}{Environment.NewLine}");
 }
+
 
 
