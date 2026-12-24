@@ -157,7 +157,8 @@ public sealed class MainForm : Form
         var linkTerms = new ToolStripStatusLabel("Kullanım Koşulları") { IsLink = true };
         linkTerms.Click += (_, _) => { using var f = new TermsForm(true); f.ShowDialog(this); };
 
-        var langButton = new ToolStripDropDownButton("🌐 English");
+        var currentLangName = LocalizationService.SupportedLanguages.First(x => x.Code == _localization.CurrentLanguage).Name;
+        var langButton = new ToolStripDropDownButton($"🌐 {currentLangName}");
         foreach (var (code, name, rtl) in LocalizationService.SupportedLanguages)
         {
             var item = new ToolStripMenuItem(name) { Tag = code };
@@ -463,8 +464,21 @@ public sealed class MainForm : Form
 
         var (code, langName, rtl) = LocalizationService.SupportedLanguages.First(x => x.Code == langCode);
 
+        // Update language button in status bar
+        if (Controls.OfType<StatusStrip>().FirstOrDefault() is StatusStrip statusBar)
+        {
+            if (statusBar.Items.OfType<ToolStripDropDownButton>().FirstOrDefault() is ToolStripDropDownButton langBtn)
+            {
+                langBtn.Text = $"🌐 {langName}";
+            }
+        }
+
+        // Update other UI elements that have localized text
+        _statusLabel.Text = "Hazır";
+        UpdateSummary();
+
         var result = MessageBox.Show(
-            $"Dil değiştirildi: {langName}\n\nUygulamayı şimdi yeniden başlatmak ister misiniz?",
+            $"Dil değiştirildi: {langName}\n\nTüm metinleri güncelle için uygulamayı yeniden başlatmak ister misiniz?",
             "Dil Seçimi",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Information);
