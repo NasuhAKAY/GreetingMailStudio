@@ -114,22 +114,22 @@ public sealed class MainForm : Form
 
         var actionBar = new Panel { Dock = DockStyle.Top, Height = 52, Padding = new Padding(12, 9, 12, 7), BackColor = ModernTheme.Surface };
         var actionFlow = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, FlowDirection = FlowDirection.LeftToRight };
-        actionFlow.Controls.Add(new Label { Text = "Gönderen Hesap:", AutoSize = true, Margin = new Padding(2, 8, 6, 0), ForeColor = ModernTheme.TextMuted });
+        actionFlow.Controls.Add(new Label { Text = _localization.T("sender_account", "Gönderen Hesap:"), AutoSize = true, Margin = new Padding(2, 8, 6, 0), ForeColor = ModernTheme.TextMuted });
         _cmbSender.DropDownStyle = ComboBoxStyle.DropDownList; _cmbSender.Width = 220; _cmbSender.Margin = new Padding(0, 3, 8, 0);
 
-        var btnSmtp = new Button { Text = "SMTP / Office 365", Size = new Size(140, 32), Margin = new Padding(0, 1, 8, 0) };
+        var btnSmtp = new Button { Text = _localization.T("smtp_office", "SMTP / Office 365"), Size = new Size(140, 32), Margin = new Padding(0, 1, 8, 0) };
         ModernTheme.StyleOutlineButton(btnSmtp);
         btnSmtp.Click += (_, _) => OpenAccountManager();
 
-        var btnReports = new Button { Text = "Gönderim Raporları", Size = new Size(145, 32), Margin = new Padding(0, 1, 8, 0) };
+        var btnReports = new Button { Text = _localization.T("reports", "Gönderim Raporları"), Size = new Size(145, 32), Margin = new Padding(0, 1, 8, 0) };
         ModernTheme.StyleOutlineButton(btnReports);
         btnReports.Click += (_, _) => { using var f = new ReportsForm(_storage); f.ShowDialog(this); };
 
-        var btnHelp = new Button { Text = "Nasıl Kullanılır", Size = new Size(128, 32), Margin = new Padding(0, 1, 12, 0) };
+        var btnHelp = new Button { Text = _localization.T("help", "Nasıl Kullanılır"), Size = new Size(128, 32), Margin = new Padding(0, 1, 12, 0) };
         ModernTheme.StyleButton(btnHelp, ModernTheme.AccentOrange, Color.White);
         btnHelp.Click += (_, _) => { using var f = new HelpForm(); f.ShowDialog(this); };
 
-        var lblWarn = new Label { Text = "Yalnızca kutlama ve tebrik iletişimleri içindir.", AutoSize = true, Margin = new Padding(4, 8, 0, 0), ForeColor = ModernTheme.TextMuted };
+        var lblWarn = new Label { Text = _localization.T("disclaimer", "Yalnızca kutlama ve tebrik iletişimleri içindir."), AutoSize = true, Margin = new Padding(4, 8, 0, 0), ForeColor = ModernTheme.TextMuted };
         actionFlow.Controls.AddRange(new Control[] { _cmbSender, btnSmtp, btnReports, btnHelp, lblWarn });
         actionBar.Controls.Add(actionFlow);
         Controls.Add(actionBar);
@@ -154,7 +154,7 @@ public sealed class MainForm : Form
         Controls.Add(brandBar);
 
         var statusStrip = new StatusStrip { BackColor = ModernTheme.Surface, Dock = DockStyle.Bottom };
-        var linkTerms = new ToolStripStatusLabel("Kullanım Koşulları") { IsLink = true };
+        var linkTerms = new ToolStripStatusLabel(_localization.T("terms", "Kullanım Koşulları")) { IsLink = true };
         linkTerms.Click += (_, _) => { using var f = new TermsForm(true); f.ShowDialog(this); };
 
         var currentLangName = LocalizationService.SupportedLanguages.First(x => x.Code == _localization.CurrentLanguage).Name;
@@ -184,12 +184,12 @@ public sealed class MainForm : Form
         split.Panel1.Controls.Add(leftCard);
 
         var leftToolbar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 42, Padding = new Padding(0, 2, 0, 6) };
-        var btnExcel = new Button { Text = "Excel Yükle", Size = new Size(115, 30) };
+        var btnExcel = new Button { Text = _localization.T("excel_import", "Excel Yükle"), Size = new Size(115, 30) };
         ModernTheme.StyleButton(btnExcel, ModernTheme.Navy, Color.White);
         btnExcel.Click += (_, _) => ImportExcel();
-        var btnAdd = new Button { Text = "+ Ekle", Size = new Size(74, 30) }; ModernTheme.StyleOutlineButton(btnAdd); btnAdd.Click += (_, _) => AddManualRecipient();
-        var btnDel = new Button { Text = "Sil", Size = new Size(66, 30) }; ModernTheme.StyleOutlineButton(btnDel); btnDel.Click += (_, _) => DeleteSelectedRow();
-        var btnClear = new Button { Text = "Temizle", Size = new Size(82, 30) }; ModernTheme.StyleOutlineButton(btnClear); btnClear.Click += (_, _) => ClearRecipients();
+        var btnAdd = new Button { Text = _localization.T("add", "+ Ekle"), Size = new Size(74, 30) }; ModernTheme.StyleOutlineButton(btnAdd); btnAdd.Click += (_, _) => AddManualRecipient();
+        var btnDel = new Button { Text = _localization.T("delete", "Sil"), Size = new Size(66, 30) }; ModernTheme.StyleOutlineButton(btnDel); btnDel.Click += (_, _) => DeleteSelectedRow();
+        var btnClear = new Button { Text = _localization.T("clear", "Temizle"), Size = new Size(82, 30) }; ModernTheme.StyleOutlineButton(btnClear); btnClear.Click += (_, _) => ClearRecipients();
         leftToolbar.Controls.AddRange(new Control[] { btnExcel, btnAdd, btnDel, btnClear });
 
         ModernTheme.StyleGrid(_grid);
@@ -231,23 +231,23 @@ public sealed class MainForm : Form
         rowSub.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105));
         rowSub.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         rowSub.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        rowSub.Controls.Add(new Label { Text = "E-Mail Konusu:", Anchor = AnchorStyles.Left | AnchorStyles.Bottom, ForeColor = ModernTheme.TextMuted }, 0, 0);
+        rowSub.Controls.Add(new Label { Text = _localization.T("subject", "E-Mail Konusu:"), Anchor = AnchorStyles.Left | AnchorStyles.Bottom, ForeColor = ModernTheme.TextMuted }, 0, 0);
         _txtSubject.Dock = DockStyle.Fill; _txtSubject.Margin = new Padding(0, 5, 8, 5);
-        _chkHtml.Text = "HTML Modu"; _chkHtml.AutoSize = true; _chkHtml.Anchor = AnchorStyles.Right | AnchorStyles.Bottom;
+        _chkHtml.Text = _localization.T("html_mode", "HTML Modu"); _chkHtml.AutoSize = true; _chkHtml.Anchor = AnchorStyles.Right | AnchorStyles.Bottom;
         rowSub.Controls.Add(_txtSubject, 1, 0);
         rowSub.Controls.Add(_chkHtml, 2, 0);
         tlp.Controls.Add(rowSub, 0, 0);
 
         // Satır 1: Hitap
         var rowPre = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-        rowPre.Controls.Add(new Label { Text = "Hitap Öneki (Sayın, Dear):", AutoSize = true, Margin = new Padding(0, 9, 8, 0), ForeColor = ModernTheme.TextMuted });
+        rowPre.Controls.Add(new Label { Text = _localization.T("salutation", "Hitap Öneki (Sayın, Dear):"), AutoSize = true, Margin = new Padding(0, 9, 8, 0), ForeColor = ModernTheme.TextMuted });
         _txtPrefix.Width = 160; _txtPrefix.Margin = new Padding(0, 4, 0, 0);
         rowPre.Controls.Add(_txtPrefix);
         tlp.Controls.Add(rowPre, 0, 1);
 
         // Satır 2: Değişkenler
         var varFlow = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, AutoScroll = true };
-        varFlow.Controls.Add(new Label { Text = "Değişkenler:", AutoSize = true, Margin = new Padding(0, 8, 8, 0), ForeColor = ModernTheme.TextMuted });
+        varFlow.Controls.Add(new Label { Text = _localization.T("variables", "Değişkenler:"), AutoSize = true, Margin = new Padding(0, 8, 8, 0), ForeColor = ModernTheme.TextMuted });
         foreach (string v in new[] { "{Hitap}", "{Ad}", "{Soyad}", "{AdSoyad}", "{Ünvan}", "{Şirket}" })
         {
             var b = new Button { Text = v, Size = new Size(76, 28), Margin = new Padding(0, 3, 5, 0) };
@@ -270,20 +270,20 @@ public sealed class MainForm : Form
         rowMedia.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
 
         var attachFlow = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-        var btnAttach = new Button { Text = "Ek Dosya Ekle", Size = new Size(125, 30), Margin = new Padding(0, 0, 8, 0) };
+        var btnAttach = new Button { Text = _localization.T("attach", "Ek Dosya Ekle"), Size = new Size(125, 30), Margin = new Padding(0, 0, 8, 0) };
         ModernTheme.StyleOutlineButton(btnAttach); btnAttach.Click += (_, _) => PickAttachments();
         _lblAttachments.AutoSize = true; _lblAttachments.Margin = new Padding(0, 8, 0, 0); _lblAttachments.Text = "Ek Dosyalar: (Yok)"; _lblAttachments.ForeColor = ModernTheme.TextMuted;
         attachFlow.Controls.AddRange(new Control[] { btnAttach, _lblAttachments });
 
         var inlineFlow = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
-        var btnInline = new Button { Text = "HTML İçi Resim", Size = new Size(125, 30), Margin = new Padding(0, 0, 8, 0) };
+        var btnInline = new Button { Text = _localization.T("inline_image", "HTML İçi Resim"), Size = new Size(125, 30), Margin = new Padding(0, 0, 8, 0) };
         ModernTheme.StyleOutlineButton(btnInline); btnInline.Click += (_, _) => InsertInlineImage();
         _lblInlineImages.AutoSize = true; _lblInlineImages.Margin = new Padding(0, 8, 0, 0); _lblInlineImages.Text = "HTML Görselleri: (Yok)"; _lblInlineImages.ForeColor = ModernTheme.TextMuted;
         inlineFlow.Controls.AddRange(new Control[] { btnInline, _lblInlineImages });
 
         var sigTopFlow = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Padding = new Padding(10, 4, 0, 0) };
-        _chkSignature.Text = "İmza ekle"; _chkSignature.AutoSize = true;
-        var linkEditSig = new LinkLabel { Text = "İmzayı Düzenle", AutoSize = true, Margin = new Padding(8, 2, 0, 0) };
+        _chkSignature.Text = _localization.T("add_signature", "İmza ekle"); _chkSignature.AutoSize = true;
+        var linkEditSig = new LinkLabel { Text = _localization.T("edit_signature", "İmzayı Düzenle"), AutoSize = true, Margin = new Padding(8, 2, 0, 0) };
         linkEditSig.Click += (_, _) => OpenAccountManager();
         sigTopFlow.Controls.AddRange(new Control[] { _chkSignature, linkEditSig });
 
@@ -298,20 +298,20 @@ public sealed class MainForm : Form
         // Satır 5: Gecikme & Gönder (dar panellerde bile kırpılmayan kompakt butonlar)
         var rowSend = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 6, 0, 0) };
         var delayFlow = new FlowLayoutPanel { Dock = DockStyle.Left, WrapContents = false, AutoSize = true };
-        delayFlow.Controls.Add(new Label { Text = "Gecikme (sn):", AutoSize = true, Margin = new Padding(0, 8, 6, 0), ForeColor = ModernTheme.TextMuted });
+        delayFlow.Controls.Add(new Label { Text = _localization.T("delay", "Gecikme (sn):"), AutoSize = true, Margin = new Padding(0, 8, 6, 0), ForeColor = ModernTheme.TextMuted });
         _numDelay.Minimum = 0; _numDelay.Maximum = 300; _numDelay.Width = 62; _numDelay.Margin = new Padding(0, 3, 0, 0);
         delayFlow.Controls.Add(_numDelay);
 
         var btnFlow = new FlowLayoutPanel { Dock = DockStyle.Right, WrapContents = false, FlowDirection = FlowDirection.RightToLeft, AutoSize = true };
-        _btnStop.Text = "Durdur"; _btnStop.Size = new Size(92, 36); _btnStop.Enabled = false; _btnStop.Margin = new Padding(6, 0, 0, 0);
+        _btnStop.Text = _localization.T("stop", "Durdur"); _btnStop.Size = new Size(92, 36); _btnStop.Enabled = false; _btnStop.Margin = new Padding(6, 0, 0, 0);
         ModernTheme.StyleButton(_btnStop, ModernTheme.Danger, Color.White);
         _btnStop.Click += (_, _) => _cts?.Cancel();
 
-        _btnPause.Text = "Duraklat"; _btnPause.Size = new Size(96, 36); _btnPause.Enabled = false; _btnPause.Margin = new Padding(6, 0, 0, 0);
+        _btnPause.Text = _localization.T("pause", "Duraklat"); _btnPause.Size = new Size(96, 36); _btnPause.Enabled = false; _btnPause.Margin = new Padding(6, 0, 0, 0);
         ModernTheme.StyleButton(_btnPause, ModernTheme.Warning, Color.White);
         _btnPause.Click += (_, _) => TogglePause();
 
-        _btnSend.Text = "Gönder"; _btnSend.Size = new Size(104, 36); _btnSend.Margin = new Padding(0, 0, 0, 0);
+        _btnSend.Text = _localization.T("send", "Gönder"); _btnSend.Size = new Size(104, 36); _btnSend.Margin = new Padding(0, 0, 0, 0);
         ModernTheme.StyleButton(_btnSend, ModernTheme.Success, Color.White);
         _btnSend.Click += async (_, _) => await StartSendingAsync();
 
