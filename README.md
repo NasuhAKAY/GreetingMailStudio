@@ -1,3 +1,4 @@
+
 # GreetingMail Studio
 
 **GreetingMail Studio**, kurumsal yılbaşı, bayram ve özel gün tebrik iletişimlerini kişiselleştirilmiş ve kontrollü şekilde yönetmek için geliştirilmiş, açık kaynaklı **C# / .NET 8 Windows Forms** masaüstü uygulamasıdır.
@@ -124,3 +125,8 @@ dotnet run --project GreetingMailStudio.csproj
 Bu proje **MIT Lisansı** altında açık kaynak olarak sunulmaktadır.
 
 Daha fazla bilgi için `LICENSE` dosyasını inceleyebilirsiniz.
+
+## Preview 
+
+<img width="1916" height="1034" alt="ss1" src="https://github.com/user-attachments/assets/43793364-e8a1-4c15-9f01-3da64b4fe0ce" />
+<img width="1915" height="1029" alt="Ss2" src="https://github.com/user-attachments/assets/c7944edf-527a-4538-b62e-adf501e54052" />
