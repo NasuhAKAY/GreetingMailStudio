@@ -462,31 +462,8 @@ public sealed class MainForm : Form
         _settings.Language = langCode;
         _storage.SaveSettings(_settings);
 
-        var (code, langName, rtl) = LocalizationService.SupportedLanguages.First(x => x.Code == langCode);
-
-        // Update language button in status bar
-        if (Controls.OfType<StatusStrip>().FirstOrDefault() is StatusStrip statusBar)
-        {
-            if (statusBar.Items.OfType<ToolStripDropDownButton>().FirstOrDefault() is ToolStripDropDownButton langBtn)
-            {
-                langBtn.Text = $"🌐 {langName}";
-            }
-        }
-
-        // Update other UI elements that have localized text
-        _statusLabel.Text = "Hazır";
-        UpdateSummary();
-
-        var result = MessageBox.Show(
-            $"Dil değiştirildi: {langName}\n\nTüm metinleri güncelle için uygulamayı yeniden başlatmak ister misiniz?",
-            "Dil Seçimi",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Information);
-
-        if (result == DialogResult.Yes)
-        {
-            Application.Restart();
-        }
+        // Restart application silently to apply language changes
+        Application.Restart();
     }
 }
 
