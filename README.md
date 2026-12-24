@@ -1,75 +1,126 @@
-# GreetingMail Studio (.NET 8 WinForms)
+# GreetingMail Studio
 
-GitHub'da ücretsiz/açık kaynak yayınlanmaya uygun kurumsal tebrik ve kutlama e-posta aracı.
+**GreetingMail Studio**, kurumsal yılbaşı, bayram ve özel gün tebrik iletişimlerini kişiselleştirilmiş ve kontrollü şekilde yönetmek için geliştirilmiş, açık kaynaklı **C# / .NET 8 Windows Forms** masaüstü uygulamasıdır.
 
-## Özellikler
+## ✨ Öne Çıkan Özellikler
 
-- **Dock & Responsive Düzen:** Tam ekranda bozulmayan `TableLayoutPanel` ve doğru `Dock` ekleme sırası.
-- **Tablo Başlıkları:** `ConfigureGridColumns()` ile açık sütun tanımları ve `ColumnHeadersVisible = true`.
+- **Çoklu Gönderen Hesap Yönetimi:** SMTP ve Office 365 hesaplarını ekleme, varsayılan hesap belirleme ve hesap bazlı imza tanımlama.
+- **Alıcı Listesi ve İçe Aktarma:** `.xlsx` ve `.csv` dosyalarından toplu alıcı yükleme, e-posta adresi doğrulama, mükerrer kayıtları engelleme ve manuel alıcı ekleme/silme.
+- **Dinamik Şablon Değişkenleri:** Konu ve e-posta gövdesinde `{Hitap}`, `{Ad}`, `{Soyad}`, `{AdSoyad}`, `{Ünvan}` ve `{Şirket}` değişkenleriyle kişiselleştirme.
+- **HTML ve Medya Desteği:** HTML e-posta içeriği, satır içi görseller (`<img>`), birden fazla dosya eki ve imza ekleme.
+- **Kontrollü Gönderim Akışı:** Gönderimler arasında yapılandırılabilir gecikme, Duraklat / Devam Et / Durdur kontrolleri, canlı durum özeti ve konsol log çıktısı.
+- **Çoklu Dil Desteği:** Durum çubuğundaki dil menüsü üzerinden 11 farklı dilde arayüz ve `settings.json` üzerinden tercih kalıcılığı.
+- **Modern ve Responsive Arayüz:** `TableLayoutPanel` tabanlı esnek yerleşim, `SplitContainer` ile dengeli panel oranları ve `ConfigureGridColumns()` üzerinden açık sütun tanımları.
+- **Yerel Raporlama ve Güvenlik:** `ReportsForm` üzerinden gönderim geçmişi takibi ve DPAPI tabanlı yerel kimlik bilgisi koruması.
 
-## 🌐 Çok Dili Destek
+## 🌍 Çoklu Dil Desteği
 
-GreetingMail Studio şu 11 dili desteklemektedir:
+Uygulama aşağıdaki 11 dili desteklemektedir:
 
-| Dil | Kod | 
-|-----|-----|
-| English | en |
-| Türkçe | tr |
-| 中文 (Mandarin) | zh |
-| हिन्दी (Hindi) | hi |
-| Español | es |
-| Français | fr |
-| العربية (Arabic) | ar |
-| বাংলা (Bengali) | bn |
-| Português | pt |
-| Русский (Russian) | ru |
-| Deutsch (German) | de |
+| Dil | Kod |
+|---|---|
+| English | `en` |
+| Türkçe | `tr` |
+| 中文 (Mandarin) | `zh` |
+| हिन्दी (Hindi) | `hi` |
+| Español | `es` |
+| Français | `fr` |
+| العربية (Arabic) | `ar` |
+| বাংলা (Bengali) | `bn` |
+| Português | `pt` |
+| Русский (Russian) | `ru` |
+| Deutsch (German) | `de` |
 
 ### Dil Değiştirme
 
-1. Uygulamayı açın
-2. Durum çubuğundaki 🌐 Dil menüsüne tıklayın
-3. İstediğiniz dili seçin
-4. Uygulama otomatik olarak yeniden başlayarak seçili dili uygular
+1. Uygulamayı başlatın.
+2. Alt durum çubuğundaki 🌐 **Dil** menüsünü açın.
+3. Kullanmak istediğiniz dili seçin.
+4. Uygulama yeniden başlatılarak seçilen dil etkinleştirilir.
+5. Dil tercihi `settings.json` dosyasında saklanır.
 
-### Dil Tercihinin Kaydedilmesi
+## 📁 Proje Yapısı
 
-Seçilen dil otomatik olarak `settings.json` dosyasında kaydedilir ve uygulama her açılışında son seçilen dili yükler.
-
-## Teknik Özellikler
-
-- **.NET 8 WinForms:** Modern .NET ekosistemi ile geliştirilmiş
-- **LocalizationService:** UTF-8 kodlaması ile çok dil desteği
-- **JSON Tabanlı Çeviriler:** `Localization/` klasöründeki `.json` dosyaları ile kolay çeviri yönetimi
-- **Kullanıcı Ayarları:** `AppSettings` modeli ile tercih kalıcılığı
-
-## Proje Yapısı
-
-```
+```text
 GreetingMailStudio/
+│
 ├── Forms/
-│   └── MainForm.cs          # Ana arayüz
-├── Services/
-│   └── LocalizationService.cs  # Dil yönetimi hizmeti
+│   ├── MainForm.cs              # Ana arayüz ve gönderim orkestrasyonu
+│   ├── AccountManagerForm.cs    # Gönderen hesap ve imza yönetimi
+│   ├── ReportsForm.cs           # Gönderim raporları
+│   ├── HelpForm.cs              # Kullanım rehberi
+│   ├── TermsForm.cs             # Kullanım koşulları
+│   └── Theme.cs                 # Tema, renk paleti ve arayüz stilleri
+│
 ├── Models/
-│   └── AppModels.cs         # AppSettings, dil tercihi depolaması
+│   └── AppModels.cs             # Uygulama veri modelleri
+│
+├── Services/
+│   ├── LocalizationService.cs   # Çoklu dil yönetimi
+│   ├── ExcelService.cs           # Excel/CSV okuma ve e-posta doğrulama
+│   ├── MailService.cs            # Şablon işleme ve e-posta gönderimi
+│   ├── LocalStorageService.cs    # Ayar ve geçmiş kayıtları
+│   └── DpapiHelper.cs            # Hassas verilerin korunması
+│
 ├── Localization/
-│   ├── en.json              # İngilizce çeviriler
-│   ├── tr.json              # Türkçe çeviriler
-│   └── ...                  # Diğer diller
-└── Program.cs               # Uygulama giriş noktası
+│   ├── en.json                  # İngilizce çeviriler
+│   ├── tr.json                  # Türkçe çeviriler
+│   └── ...                      # Diğer dil dosyaları
+│
+└── Program.cs                   # Uygulama giriş noktası
 ```
 
-## Derleme ve Çalıştırma
+## 🚀 Kurulum ve Çalıştırma
+
+### Gereksinimler
+
+- Windows işletim sistemi
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- Git (kaynak kodunu klonlamak için)
+
+### 1. Depoyu Klonlayın
 
 ```bash
-# Projeyi derle
-dotnet build
-
-# Uygulamayı çalıştır
-dotnet run
+git clone <repo-url>
+cd GreetingMailStudio
 ```
 
-## Lisans
+### 2. Bağımlılıkları Yükleyin
 
-Bu proje açık kaynak olarak sunulmaktadır.
+```bash
+dotnet restore
+```
+
+### 3. Release Modunda Derleyin
+
+```bash
+dotnet build -c Release
+```
+
+### 4. Uygulamayı Başlatın
+
+```bash
+dotnet run --project GreetingMailStudio.csproj
+```
+
+## 📖 Kullanım Notları
+
+- Uygulama ilk açılışta tam ekran (`Maximized`) olarak başlar.
+- Ana ekran, sol tarafta alıcı listesi ve sağ tarafta e-posta düzenleme alanı olacak şekilde yapılandırılmıştır.
+- Toplu gönderimlerde SMTP veya Office 365 sağlayıcınızın günlük ve dakikalık gönderim limitlerini dikkate alın.
+- Gönderimler arasındaki bekleme süresini **Gecikme (sn)** alanından yapılandırın.
+- Gönderim işlemini ihtiyaç halinde duraklatabilir, devam ettirebilir veya durdurabilirsiniz.
+- E-posta gönderimlerini yalnızca izinli ve meşru kurumsal iletişim kapsamında gerçekleştirin.
+
+## 🔐 Güvenlik ve Gizlilik
+
+- Hassas hesap bilgileri Windows DPAPI kullanılarak yerel ortamda korunur.
+- E-posta hesaplarının erişim bilgilerini üçüncü kişilerle paylaşmayın.
+- Toplu gönderimlerde alıcıların iletişim izinlerine ve ilgili veri koruma mevzuatına uyun.
+- Uygulamayı kullanırken SMTP ve Microsoft 365 güvenlik politikalarını dikkate alın.
+
+## 📄 Lisans
+
+Bu proje **MIT Lisansı** altında açık kaynak olarak sunulmaktadır.
+
+Daha fazla bilgi için `LICENSE` dosyasını inceleyebilirsiniz.
